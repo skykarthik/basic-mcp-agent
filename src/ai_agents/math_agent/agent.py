@@ -1,45 +1,3 @@
-# import os
-# from dotenv import load_dotenv
-# from openai import OpenAI
-# from agents import Agent
-# from agents import McpServerPlugin
-# from agents.mcp import MCPServerStreamableHttp
-# import asyncio
-
-# # Load environment variables from .env
-# load_dotenv()
-
-# # Initialize OpenAI client
-# client = OpenAI()
-
-# async with MCPServerStreamableHttp(
-#         name="Streamable HTTP Python Server",
-#         params={
-#             "url": "http://localhost:8000/mcp",
-#             "headers": {"Authorization": f"Bearer {token}"},
-#             "timeout": 10,
-#         },
-#         cache_tools_list=True,
-#         max_retry_attempts=3,
-#     ) as server:
-
-
-# # Create an MCP client plugin pointing to the MCP server
-# mcp_plugin = McpServerPlugin(
-#     name="math_mcp_server",
-#     type="mcp",
-#     transport="streamable-http",
-#     url="http://localhost:9090"  # URL of the MCP server defined in server.py
-# )
-
-# # Create the math agent using GPT-4.1 and attach the MCP plugin
-# math_agent = Agent(
-#     client=client,
-#     model="gpt-4.1",
-#     plugins=[mcp_plugin],
-# )
-
-
 import asyncio
 import os
 
@@ -69,6 +27,7 @@ async def main() -> None:
         )
 
         result_stream = Runner.run_streamed(agent, "12 / 6 × 3 / 2 = ")
+        
 
         async for event in result_stream.stream_events():
             # Print relevant info for debugging and output
@@ -78,5 +37,6 @@ async def main() -> None:
                 print(f"[TOOL RESULT] {event.output}")
             elif event.type == "final_output":
                 print(f"[FINAL OUTPUT] {event.output}")
+        print(result_stream.final_output)
 
 asyncio.run(main())
