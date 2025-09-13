@@ -71,10 +71,12 @@ async def main() -> None:
         result_stream = Runner.run_streamed(agent, "12 / 6 × 3 / 2 = ")
 
         async for event in result_stream.stream_events():
-            # Only print when tools are actually called or return their results
+            # Print relevant info for debugging and output
             if event.type == "tool_call":
                 print(f"[TOOL CALL] {event.tool_call.name}({event.tool_call.arguments})")
-            if event.type == "tool_result":
+            elif event.type == "tool_result":
                 print(f"[TOOL RESULT] {event.output}")
+            elif event.type == "final_output":
+                print(f"[FINAL OUTPUT] {event.output}")
 
 asyncio.run(main())
