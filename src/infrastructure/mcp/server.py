@@ -3,11 +3,11 @@ from fastmcp import FastMCP
 
 #from kubrick_mcp.prompts import general_system_prompt, routing_system_prompt, tool_use_system_prompt
 #from kubrick_mcp.resources import list_tables
-from kubrick_mcp.tools import (
-    ask_question_about_video,
-    get_video_clip_from_image,
-    get_video_clip_from_user_query,
-    process_video,
+from src.tools.math_operations import (
+    add,
+    subtract,
+    multiply,
+    divide,
 )
 
 
