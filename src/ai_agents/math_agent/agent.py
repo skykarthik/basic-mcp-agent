@@ -1,26 +1,73 @@
+# import os
+# from dotenv import load_dotenv
+# from openai import OpenAI
+# from agents import Agent
+# from agents import McpServerPlugin
+# from agents.mcp import MCPServerStreamableHttp
+# import asyncio
+
+# # Load environment variables from .env
+# load_dotenv()
+
+# # Initialize OpenAI client
+# client = OpenAI()
+
+# async with MCPServerStreamableHttp(
+#         name="Streamable HTTP Python Server",
+#         params={
+#             "url": "http://localhost:8000/mcp",
+#             "headers": {"Authorization": f"Bearer {token}"},
+#             "timeout": 10,
+#         },
+#         cache_tools_list=True,
+#         max_retry_attempts=3,
+#     ) as server:
+
+
+# # Create an MCP client plugin pointing to the MCP server
+# mcp_plugin = McpServerPlugin(
+#     name="math_mcp_server",
+#     type="mcp",
+#     transport="streamable-http",
+#     url="http://localhost:9090"  # URL of the MCP server defined in server.py
+# )
+
+# # Create the math agent using GPT-4.1 and attach the MCP plugin
+# math_agent = Agent(
+#     client=client,
+#     model="gpt-4.1",
+#     plugins=[mcp_plugin],
+# )
+
+
+import asyncio
 import os
-from dotenv import load_dotenv
-from openai import OpenAI
-from openai.agents import Agent
-from openai.agents.plugins import McpServerPlugin
 
-# Load environment variables from .env
-load_dotenv()
+from agents import Agent, Runner
+from agents.mcp import MCPServerStreamableHttp
+from agents.model_settings import ModelSettings
 
-# Initialize OpenAI client
-client = OpenAI()
+async def main() -> None:
+    #token = os.environ["MCP_SERVER_TOKEN"]
+    async with MCPServerStreamableHttp(
+        name="Streamable HTTP Python Server",
+        params={
+            "url": "http://localhost:9090/mcp",
+            #"headers": {"Authorization": f"Bearer {token}"},
+            "timeout": 10,
+        },
+        cache_tools_list=True,
+        max_retry_attempts=3,
+    ) as server:
+        agent = Agent(
+            name="Assistant",
+            instructions="Use the MCP tools to answer the questions.",
+            mcp_servers=[server],
+            model_settings=ModelSettings(tool_choice="required"),
+            model="gpt-4.1",
+        )
 
-# Create an MCP client plugin pointing to the MCP server
-mcp_plugin = McpServerPlugin(
-    name="math_mcp_server",
-    type="mcp",
-    transport="streamable-http",
-    url="http://localhost:9090"  # URL of the MCP server defined in server.py
-)
+        result = await Runner.run(agent, "12 / 6 × 3 / 2 = ")
+        print(result.final_output)
 
-# Create the math agent using GPT-4.1 and attach the MCP plugin
-math_agent = Agent(
-    client=client,
-    model="gpt-4.1",
-    plugins=[mcp_plugin],
-)
+asyncio.run(main())

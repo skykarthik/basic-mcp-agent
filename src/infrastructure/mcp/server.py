@@ -6,7 +6,7 @@ from src.tools.math_operations import (
     add,
     subtract,
     multiply,
-    divide,
+    div,
 )
 
 
@@ -35,7 +35,7 @@ def add_mcp_tools(mcp: FastMCP):
     mcp.add_tool(
         name="divide",
         description="Divide one number by another.",
-        fn=divide,
+        fn=div,
         tags={"math", "arithmetic"},
     )
 
