@@ -13,31 +13,31 @@ from src.tools.math_operations import (
 
 def add_mcp_tools(mcp: FastMCP):
     mcp.add_tool(
-        name="process_video",
-        description="Process a video file and prepare it for searching.",
-        fn=process_video,
-        tags={"video", "process"},
+        name="add",
+        description="Add two numbers together.",
+        fn=add,
+        tags={"math", "arithmetic"},
     )
 
     mcp.add_tool(
-        name="get_video_clip_from_user_query",
-        description="Use this tool to get a video clip from a video file based on a user query or question.",
-        fn=get_video_clip_from_user_query,
-        tags={"video", "clip", "query", "question"},
+        name="subtract",
+        description="Subtract one number from another.",
+        fn=subtract,
+        tags={"math", "arithmetic"},
     )
 
     mcp.add_tool(
-        name="get_video_clip_from_image",
-        description="Use this tool to get a video clip from a video file based on a user image.",
-        fn=get_video_clip_from_image,
-        tags={"video", "clip", "image"},
+        name="multiply",
+        description="Multiply two numbers.",
+        fn=multiply,
+        tags={"math", "arithmetic"},
     )
 
     mcp.add_tool(
-        name="ask_question_about_video",
-        description="Use this tool to get an answer to a question about the video.",
-        fn=ask_question_about_video,
-        tags={"ask", "question", "information"},
+        name="divide",
+        description="Divide one number by another.",
+        fn=divide,
+        tags={"math", "arithmetic"},
     )
 
 
