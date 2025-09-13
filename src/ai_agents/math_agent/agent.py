@@ -67,7 +67,13 @@ async def main() -> None:
             model="gpt-4.1",
         )
 
-        result = await Runner.run(agent, "12 / 6 × 3 / 2 = ")
-        print(result.final_output)
+        async for event in Runner.run_stream(agent, "12 / 6 × 3 / 2 = "):
+            print("EVENT:", event)
+            if event.type == "tool_call":
+                print(f"Tool called: {event.tool_call.name} with args {event.tool_call.arguments}")
+            elif event.type == "tool_result":
+                print(f"Tool result: {event.output}")
+            elif event.type == "final_output":
+                print(f"Final answer: {event.output}")
 
 asyncio.run(main())
