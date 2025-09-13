@@ -47,6 +47,7 @@ from agents import Agent, Runner
 from agents.mcp import MCPServerStreamableHttp
 from agents.model_settings import ModelSettings
 
+
 async def main() -> None:
     #token = os.environ["MCP_SERVER_TOKEN"]
     async with MCPServerStreamableHttp(
@@ -67,15 +68,13 @@ async def main() -> None:
             model="gpt-4.1",
         )
 
-        result_stream = Runner.run_streamed(agent, "12 / 6 × 3 / 2 = ")
-
-        async for event in result_stream.stream_events():
+        async for event in Runner.run_streamed(agent, "12 / 6 × 3 / 2 = "):
             print("EVENT:", event)
             if event.type == "tool_call":
                 print(f"Tool called: {event.tool_call.name} with args {event.tool_call.arguments}")
-            elif event.type == "tool_result":
-                print(f"Tool result: {event.output}")
-            elif event.type == "final_output":
-                print(f"Final answer: {event.output}")
+            # elif event.type == "tool_result":
+            #     print(f"Tool result: {event.output}")
+            # elif event.type == "final_output":
+            #     print(f"Final answer: {event.output}")
 
 asyncio.run(main())
