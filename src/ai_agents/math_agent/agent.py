@@ -74,9 +74,9 @@ async def main() -> None:
             print("EVENT:", event)
             if event.type == "tool_call":
                 print(f"Tool called: {event.tool_call.name} with args {event.tool_call.arguments}")
-            elif event.type == "tool_result":
-                print(f"Tool result: {event.output}")
-            elif event.type == "final_output":
-                print(f"Final answer: {event.output}")
+            # elif event.type == "tool_result":
+            #     print(f"Tool result: {event.output}")
+            # elif event.type == "final_output":
+            #     print(f"Final answer: {event.output}")
 
 asyncio.run(main())
