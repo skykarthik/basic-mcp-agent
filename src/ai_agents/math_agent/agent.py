@@ -67,7 +67,7 @@ async def main() -> None:
             model="gpt-4.1",
         )
 
-        async for event in Runner.run_stream(agent, "12 / 6 × 3 / 2 = "):
+        async for event in Runner.run_streamed(agent, "12 / 6 × 3 / 2 = "):
             print("EVENT:", event)
             if event.type == "tool_call":
                 print(f"Tool called: {event.tool_call.name} with args {event.tool_call.arguments}")
